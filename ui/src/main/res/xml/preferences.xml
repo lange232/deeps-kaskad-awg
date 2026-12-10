@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Modified for deeps kaskad -->
 <androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:key="settings">
     <org.amnezia.awg.preference.VersionPreference
         android:icon="@drawable/ic_icon"
@@ -13,7 +14,11 @@
         android:summaryOn="@string/restore_on_boot_summary_on"
         android:title="@string/restore_on_boot_title" />
     <org.amnezia.awg.preference.ZipExporterPreference android:key="zip_exporter" />
-    <org.amnezia.awg.preference.QuickTilePreference android:key="quick_tile" />
+    <!-- Instantiated on all API levels but removed at runtime below Tiramisu (SettingsActivity);
+         only its onClick() touches API 33, which is unreachable there. -->
+    <org.amnezia.awg.preference.QuickTilePreference
+        android:key="quick_tile"
+        tools:targetApi="tiramisu" />
     <Preference
         android:key="licenses"
         android:singleLineTitle="false"

@@ -84,6 +84,13 @@ jobs:
         echo "${KEYSTORE_B64}" | base64 --decode > release.keystore.jks
         echo "KEYSTORE_PATH=${PWD}/release.keystore.jks" >> "$GITHUB_ENV"
 
+    - name: Run unit tests and lint
+      shell: bash
+      run: |
+        set -euo pipefail
+        chmod +x ./gradlew
+        ./gradlew --no-daemon :tunnel:testDebugUnitTest :ui:lintRelease :tunnel:lintRelease
+
     - name: Build
       shell: bash
       run: |

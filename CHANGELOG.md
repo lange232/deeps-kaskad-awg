@@ -7,14 +7,14 @@ automatically new releases.
 
 ## Unreleased (`develop`)
 
-- A configuration whose keepalive value is not a number or a range is rejected
-  at import with a clear error instead of reaching the backend.
-- Network changes reconnect active tunnels once, a few seconds after the last
-  change, instead of toggling them on every callback; a flapping network no
-  longer flaps the tunnel.
 - Configuration rows show an online marker next to the name: green when the
   peer's last handshake is no older than three minutes, red when it is offline,
   and grey for a disabled configuration.
+- Network changes reconnect active tunnels once, a few seconds after the last
+  change, instead of toggling them on every callback; a flapping network no
+  longer flaps the tunnel.
+- A configuration whose keepalive value is not a number or a range is rejected
+  at import with a clear error instead of reaching the backend.
 
 ## 0.4.13
 
