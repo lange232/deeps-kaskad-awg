@@ -5,6 +5,13 @@ upstream AmneziaWG changelog. `Unreleased` describes work on `develop`; a
 versioned section describes a build published for users. Test APKs are not
 automatically new releases.
 
+## 0.4.13
+
+- A tunnel bound to a panel configuration now shows a button next to the
+  connect switch that opens that configuration.
+- Saving routes no longer leaves the configuration screen; the saved order
+  stays visible and the button returns to its normal state.
+
 ## 0.4.12
 
 - Retry failed automatic update checks after 15 minutes instead of waiting a
