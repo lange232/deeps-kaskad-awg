@@ -7,6 +7,14 @@ automatically new releases.
 
 ## Unreleased (`develop`)
 
+- The traffic chart matches the panel: two smoothed lines (blue download, green
+  upload) with gradient fills, a grid in bytes per second, totals with the peak
+  above the plot, and a from/to bar below it. Time runs right-to-left like on
+  the panel; gaps break the lines. A tap shows the bucket's time, rates and
+  totals.
+
+## 0.4.13
+
 - Configuration rows show an online marker next to the name: green when the
   peer's last handshake is no older than three minutes, red when it is offline,
   and grey for a disabled configuration.

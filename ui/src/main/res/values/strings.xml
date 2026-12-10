@@ -367,7 +367,6 @@
     <string name="panel_stats">Statistics</string>
     <string name="panel_stats_totals">Total traffic</string>
     <string name="panel_stats_history">History</string>
-    <string name="panel_stats_legend">↓ download · ↑ upload</string>
     <string name="panel_stats_no_history">No history yet</string>
     <string name="panel_stats_range_24">24 h</string>
     <string name="panel_stats_range_1">1 h</string>
@@ -378,10 +377,15 @@
     <string name="panel_save_routes">Save routes</string>
     <string name="panel_toggle_uncertain">Could not confirm the configuration state. Refresh and check it before trying again.</string>
     <string name="panel_stats_range_7d">7 days</string>
-    <string name="panel_stats_point">%1$s · ↓ %2$s · ↑ %3$s</string>
+    <string name="panel_stats_point_rate">%1$s · ↓ %2$s ↑ %3$s</string>
     <string name="panel_stats_point_description">%1$s, downloaded %2$s, uploaded %3$s</string>
-    <string name="panel_stats_chart_description">Traffic history. Tap a column to see its values.</string>
-    <string name="panel_stats_period_totals">For %1$s: ↓ %2$s · ↑ %3$s</string>    <string name="panel_stats_state_on">Enabled</string>
+    <string name="panel_stats_chart_description">Traffic history. Tap a point to see its values.</string>
+    <string name="panel_stats_downloaded">downloaded</string>
+    <string name="panel_stats_uploaded">uploaded</string>
+    <string name="panel_stats_peak">peak</string>
+    <string name="panel_stats_bucket_min">%1$d min</string>
+    <string name="panel_stats_bucket_h">%1$d h</string>
+    <string name="panel_stats_state_on">Enabled</string>
     <string name="panel_stats_state_off">Disabled</string>
     <!-- licenses -->
     <string name="licenses_title">Licenses and source code</string>

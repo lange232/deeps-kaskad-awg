@@ -368,7 +368,6 @@
     <string name="panel_stats">Статистика</string>
     <string name="panel_stats_totals">Всего трафика</string>
     <string name="panel_stats_history">История</string>
-    <string name="panel_stats_legend">↓ скачано · ↑ отдано</string>
     <string name="panel_stats_no_history">Истории пока нет</string>
     <string name="panel_stats_range_24">24 ч</string>
     <string name="panel_stats_range_1">1 ч</string>
@@ -379,10 +378,14 @@
     <string name="panel_save_routes">Сохранить маршруты</string>
     <string name="panel_toggle_uncertain">Не удалось подтвердить состояние конфигурации. Обновите экран и проверьте его перед повторной попыткой.</string>
     <string name="panel_stats_range_7d">7 дней</string>
-    <string name="panel_stats_point">%1$s · ↓ %2$s · ↑ %3$s</string>
+    <string name="panel_stats_point_rate">%1$s · ↓ %2$s ↑ %3$s</string>
     <string name="panel_stats_point_description">%1$s, скачано %2$s, отдано %3$s</string>
-    <string name="panel_stats_chart_description">История трафика. Нажмите на столбик, чтобы увидеть значения.</string>
-    <string name="panel_stats_period_totals">За %1$s: ↓ %2$s · ↑ %3$s</string>
+    <string name="panel_stats_chart_description">История трафика. Нажмите на точку, чтобы увидеть значения.</string>
+    <string name="panel_stats_downloaded">скачано</string>
+    <string name="panel_stats_uploaded">отдано</string>
+    <string name="panel_stats_peak">пик</string>
+    <string name="panel_stats_bucket_min">%1$d мин</string>
+    <string name="panel_stats_bucket_h">%1$d ч</string>
     <string name="panel_stats_state_on">Включена</string>
     <string name="panel_stats_state_off">Выключена</string>
     <!-- licenses -->
