@@ -58,7 +58,7 @@
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_toEndOf="@+id/drag_handle"
-            android:layout_toStartOf="@+id/tunnel_switch"
+            android:layout_toStartOf="@+id/tunnel_panel"
             android:orientation="vertical">
 
             <TextView
@@ -83,6 +83,21 @@
                 tools:text="Подключено"
                 tools:textColor="@color/tunnel_status_connected" />
         </LinearLayout>
+
+        <!-- Shown only when this tunnel is bound to a panel configuration, next to the
+             connect/disconnect switch. -->
+        <ImageButton
+            android:id="@+id/tunnel_panel"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:layout_toStartOf="@+id/tunnel_switch"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/tunnel_open_configuration"
+            android:padding="8dp"
+            android:src="@drawable/ic_tunnel_configuration"
+            android:visibility="gone"
+            tools:visibility="visible" />
 
         <org.amnezia.awg.widget.ToggleSwitch
             android:id="@+id/tunnel_switch"

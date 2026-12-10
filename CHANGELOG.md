@@ -5,6 +5,26 @@ upstream AmneziaWG changelog. `Unreleased` describes work on `develop`; a
 versioned section describes a build published for users. Test APKs are not
 automatically new releases.
 
+## 0.5.0
+
+- Configuration rows show an online marker next to the name: green when the
+  peer's last handshake is no older than three minutes, red when it is offline,
+  and grey for a disabled configuration.
+- Network changes reconnect active tunnels once, a few seconds after the last
+  change, instead of toggling them on every callback; a flapping network no
+  longer flaps the tunnel.
+- A configuration whose keepalive value is not a number or a range is rejected
+  at import with a clear error instead of reaching the backend.
+- A tunnel bound to a panel configuration now shows a button next to the
+  connect switch that opens that configuration.
+- Saving routes no longer leaves the configuration screen; the saved order
+  stays visible and the button returns to its normal state.
+- The traffic chart matches the panel: two smoothed lines (blue download, green
+  upload) with gradient fills, a grid in bytes per second, totals with the peak
+  above the plot, and a from/to bar below it. Time runs right-to-left like on
+  the panel; gaps break the lines. A tap shows the bucket's time, rates and
+  totals. The fill is stronger than the panel's 12% so it reads on the phone.
+
 ## 0.4.12
 
 - Retry failed automatic update checks after 15 minutes instead of waiting a

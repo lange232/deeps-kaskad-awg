@@ -277,7 +277,7 @@
     <string name="panel_error_rate_limited">Слишком много попыток, попробуйте позже</string>
     <string name="panel_error_connect">Панель недоступна</string>
     <string name="panel_error_auth">Неверный email или пароль</string>
-    <string name="panel_error_insecure_server">Адрес панели должен начинаться с https://</string>
+    <string name="panel_error_insecure_server">Адрес панели должен быть https://-адресом без логина и пароля</string>
     <!-- deeps kaskad panel: screens -->
     <string name="panel_title">Аккаунт</string>
     <string name="panel_sign_in_title">Вход в аккаунт</string>
@@ -358,14 +358,16 @@
     <string name="split_tunnel_saved">Сплит-туннелинг сохранён</string>
     <string name="split_tunnel_failed">Не удалось сохранить сплит-туннелинг: %1$s</string>
     <string name="reorder_tunnel">Перетащить туннель</string>
+    <string name="tunnel_open_configuration">Открыть конфигурацию</string>
     <string name="panel_traffic">↓ %1$s · ↑ %2$s</string>
     <string name="panel_handshake_never">нет handshake</string>
     <string name="panel_handshake_ago">handshake %1$s назад</string>
+    <string name="panel_status_online">Онлайн</string>
+    <string name="panel_status_offline">Офлайн</string>
     <!-- configuration statistics -->
     <string name="panel_stats">Статистика</string>
     <string name="panel_stats_totals">Всего трафика</string>
     <string name="panel_stats_history">История</string>
-    <string name="panel_stats_legend">↓ скачано · ↑ отдано</string>
     <string name="panel_stats_no_history">Истории пока нет</string>
     <string name="panel_stats_range_24">24 ч</string>
     <string name="panel_stats_range_1">1 ч</string>
@@ -376,10 +378,14 @@
     <string name="panel_save_routes">Сохранить маршруты</string>
     <string name="panel_toggle_uncertain">Не удалось подтвердить состояние конфигурации. Обновите экран и проверьте его перед повторной попыткой.</string>
     <string name="panel_stats_range_7d">7 дней</string>
-    <string name="panel_stats_point">%1$s · ↓ %2$s · ↑ %3$s</string>
+    <string name="panel_stats_point_rate">%1$s · ↓ %2$s ↑ %3$s</string>
     <string name="panel_stats_point_description">%1$s, скачано %2$s, отдано %3$s</string>
-    <string name="panel_stats_chart_description">История трафика. Нажмите на столбик, чтобы увидеть значения.</string>
-    <string name="panel_stats_period_totals">За %1$s: ↓ %2$s · ↑ %3$s</string>
+    <string name="panel_stats_chart_description">История трафика. Нажмите на точку, чтобы увидеть значения.</string>
+    <string name="panel_stats_downloaded">скачано</string>
+    <string name="panel_stats_uploaded">отдано</string>
+    <string name="panel_stats_peak">пик</string>
+    <string name="panel_stats_bucket_min">%1$d мин</string>
+    <string name="panel_stats_bucket_h">%1$d ч</string>
     <string name="panel_stats_state_on">Включена</string>
     <string name="panel_stats_state_off">Выключена</string>
     <!-- licenses -->

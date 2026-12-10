@@ -192,7 +192,6 @@ class PanelRoutingActivity : AppCompatActivity() {
         val generation = ++historyGeneration
         binding.statsChart.visibility = View.INVISIBLE
         binding.statsProgress.visibility = View.VISIBLE
-        binding.statsPeriodTotals.text = ""
         historyJob = lifecycleScope.launch {
             try {
                 val traffic = api.fetchTraffic(session.server, session.token, configId, newHours)
@@ -200,22 +199,10 @@ class PanelRoutingActivity : AppCompatActivity() {
                 val loadedPoints = traffic?.points.orEmpty()
                 binding.statsChart.setPoints(loadedPoints, newHours, traffic?.stepSeconds ?: 300)
                 binding.statsChart.visibility = View.VISIBLE
-                binding.statsPeriodTotals.text =
-                    if (loadedPoints.isEmpty()) {
-                        getString(R.string.panel_stats_no_history)
-                    } else {
-                        getString(
-                            R.string.panel_stats_period_totals,
-                            rangeLabel(newHours),
-                            formatBytes(loadedPoints.sumOf { it.tx }),
-                            formatBytes(loadedPoints.sumOf { it.rx }),
-                        )
-                    }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 if (generation == historyGeneration) {
-                    binding.statsPeriodTotals.text = ""
                     toast((e as? PanelApiException)?.message ?: getString(R.string.panel_error_connect))
                 }
             } finally {
@@ -223,16 +210,6 @@ class PanelRoutingActivity : AppCompatActivity() {
             }
         }
     }
-
-    private fun rangeLabel(hours: Int): String =
-        getString(
-            when (hours) {
-                1 -> R.string.panel_stats_range_1
-                3 -> R.string.panel_stats_range_3
-                168 -> R.string.panel_stats_range_7d
-                else -> R.string.panel_stats_range_24
-            },
-        )
 
     private fun formatBytes(bytes: Long): String {
         if (bytes < 1024) return "$bytes B"
@@ -305,8 +282,12 @@ class PanelRoutingActivity : AppCompatActivity() {
                 }
                 if (sessionStore.session != session) return@launch finish()
                 val applied = refreshLinkedTunnel()
+                // Stay on the screen: the saved order is now the local state, so only the button and
+                // the guarded interactions need to return to normal.
+                pendingLocalRefresh = false
+                routeResultUncertain = false
+                binding.saveButton.setText(R.string.panel_save_routes)
                 toast(getString(if (applied) R.string.panel_routing_applied else R.string.panel_routing_saved))
-                finish()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

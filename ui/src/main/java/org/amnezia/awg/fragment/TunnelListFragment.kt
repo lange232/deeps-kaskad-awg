@@ -33,11 +33,14 @@ import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
 import org.amnezia.awg.Application
 import org.amnezia.awg.R
+import org.amnezia.awg.activity.PanelRoutingActivity
 import org.amnezia.awg.activity.TunnelCreatorActivity
 import org.amnezia.awg.databinding.ObservableKeyedRecyclerViewAdapter.RowConfigurationHandler
 import org.amnezia.awg.databinding.TunnelListFragmentBinding
 import org.amnezia.awg.databinding.TunnelListItemBinding
 import org.amnezia.awg.model.ObservableTunnel
+import org.amnezia.awg.panel.PanelConfigLinks
+import org.amnezia.awg.panel.PanelSessionStore
 import org.amnezia.awg.util.ErrorMessages
 import org.amnezia.awg.util.QrCodeFromFileScanner
 import org.amnezia.awg.util.TunnelImporter
@@ -56,6 +59,8 @@ class TunnelListFragment : BaseFragment() {
     private var actionMode: ActionMode? = null
     private var backPressedCallback: OnBackPressedCallback? = null
     private var binding: TunnelListFragmentBinding? = null
+    private val sessionStore by lazy { PanelSessionStore(requireContext().applicationContext) }
+    private val links by lazy { PanelConfigLinks(requireContext().applicationContext) }
     private val tunnelFileImportResultLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { data ->
         if (data == null) return@registerForActivityResult
         val activity = activity ?: return@registerForActivityResult
@@ -249,8 +254,38 @@ class TunnelListFragment : BaseFragment() {
                     (binding.root as MultiselectableRelativeLayout).setMultiSelected(actionModeListener.checkedItems.contains(position))
                 else
                     (binding.root as MultiselectableRelativeLayout).setSingleSelected(selectedTunnel == item)
+                bindPanelButton(binding, item)
             }
         }
+    }
+
+    /**
+     * A tunnel bound to a panel configuration gets a shortcut to that configuration next to the
+     * connect switch. The binding is per account, so the button appears only while signed in.
+     */
+    private fun bindPanelButton(row: TunnelListItemBinding, item: ObservableTunnel) {
+        val context = context ?: return
+        val session = sessionStore.session
+        val configId = session?.let { links.configIdFor(it, item.name) }
+        val button = row.tunnelPanel
+        if (configId == null) {
+            button.visibility = View.GONE
+            button.setOnClickListener(null)
+            return
+        }
+        button.visibility = View.VISIBLE
+        button.setOnClickListener {
+            startActivity(
+                Intent(context, PanelRoutingActivity::class.java)
+                    .putExtra(PanelRoutingActivity.EXTRA_CONFIG_ID, configId),
+            )
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Signing in, signing out or importing a configuration changes which rows get the shortcut.
+        binding?.tunnelList?.adapter?.notifyDataSetChanged()
     }
 
     private fun showSnackbar(message: CharSequence) {

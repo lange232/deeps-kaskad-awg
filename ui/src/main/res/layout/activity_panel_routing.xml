@@ -154,21 +154,6 @@
         android:layout_height="220dp"
         android:layout_marginTop="12dp" />
 
-    <TextView
-        android:id="@+id/stats_period_totals"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textAppearance="?attr/textAppearanceBodyMedium" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="@string/panel_stats_legend"
-        android:textAppearance="?attr/textAppearanceBodySmall"
-        android:textColor="?attr/colorOnSurfaceVariant" />
-
     </LinearLayout>
     <ProgressBar
         android:id="@+id/progress"

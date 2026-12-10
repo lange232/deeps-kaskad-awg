@@ -17,6 +17,15 @@ class PanelConfigLinks(context: Context) {
     fun tunnelName(session: PanelSession, configId: Int): String? =
         matchingScopes(session).mapNotNull { prefs.getString(it + configId, null) }.distinct().singleOrNull()
 
+    /** The configuration of this account bound to a local tunnel, if there is exactly one. */
+    fun configIdFor(session: PanelSession, tunnelName: String): Int? =
+        matchingScopes(session).flatMap { scope ->
+            prefs.all
+                .filterKeys { key -> key.startsWith(scope) && key.removePrefix(scope).toIntOrNull() != null }
+                .filterValues { it == tunnelName }
+                .mapNotNull { (key, _) -> key.removePrefix(scope).toIntOrNull() }
+        }.distinct().singleOrNull()
+
     fun ownConfigId(session: PanelSession): Int? =
         matchingScopes(session).mapNotNull { prefs.getInt(it + "device", -1).takeIf { id -> id > 0 } }
             .distinct().singleOrNull()
