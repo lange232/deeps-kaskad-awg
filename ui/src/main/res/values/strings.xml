@@ -277,7 +277,7 @@
     <string name="panel_error_rate_limited">Too many attempts, try again later</string>
     <string name="panel_error_connect">Cannot reach the panel</string>
     <string name="panel_error_auth">Wrong email or password</string>
-    <string name="panel_error_insecure_server">The panel address must start with https://</string>
+    <string name="panel_error_insecure_server">The panel address must be an https:// URL without login details</string>
     <!-- deeps kaskad panel: screens -->
     <string name="panel_title">Account</string>
     <string name="panel_sign_in_title">Sign in to your account</string>

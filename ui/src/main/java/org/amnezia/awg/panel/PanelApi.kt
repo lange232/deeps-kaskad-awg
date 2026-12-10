@@ -363,10 +363,10 @@ class PanelApi(private val context: Context) {
     }
 
     private fun apiUrl(server: String, path: String): String {
-        val base = server.trim().trimEnd('/')
-        if (!base.startsWith("https://")) {
-            throw PanelApiException(0, context.getString(R.string.panel_error_insecure_server))
-        }
+        // One validation for every panel call: https only, no credentials, query or fragment.
+        // `Updates.panelAddress` owns it so sign-in and update checks cannot disagree.
+        val base = Updates.panelAddress(server)
+            ?: throw PanelApiException(0, context.getString(R.string.panel_error_insecure_server))
         return base + path
     }
 

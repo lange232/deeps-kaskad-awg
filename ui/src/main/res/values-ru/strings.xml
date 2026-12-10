@@ -277,7 +277,7 @@
     <string name="panel_error_rate_limited">Слишком много попыток, попробуйте позже</string>
     <string name="panel_error_connect">Панель недоступна</string>
     <string name="panel_error_auth">Неверный email или пароль</string>
-    <string name="panel_error_insecure_server">Адрес панели должен начинаться с https://</string>
+    <string name="panel_error_insecure_server">Адрес панели должен быть https://-адресом без логина и пароля</string>
     <!-- deeps kaskad panel: screens -->
     <string name="panel_title">Аккаунт</string>
     <string name="panel_sign_in_title">Вход в аккаунт</string>
