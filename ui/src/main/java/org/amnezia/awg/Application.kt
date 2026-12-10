@@ -34,6 +34,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -140,22 +141,30 @@ class Application : android.app.Application() {
         super.onTerminate()
     }
 
+    private var reconnectJob: Job? = null
+
     /**
-     * Called when network changes (e.g., WiFi to Mobile or vice versa).
-     * Reconnects active tunnels to ensure VPN connection works on new network.
+     * Called when the network changes (e.g., WiFi to Mobile or vice versa).
+     * Reconnects active tunnels so the VPN connection works on the new network.
+     *
+     * Changes are debounced: a flapping network (tunnels, elevators, Wi-Fi/cellular
+     * oscillation) schedules a single reconnect after the last change instead of
+     * toggling every tunnel on each callback.
      */
     private fun onNetworkChange(oldType: NetworkType, newType: NetworkType) {
         Log.i(TAG, "onNetworkChange called: $oldType -> $newType")
-        
+
         if (newType == NetworkType.NONE) {
             Log.i(TAG, "Network lost, waiting for new connection...")
             return
         }
 
-        coroutineScope.launch {
+        reconnectJob?.cancel()
+        reconnectJob = coroutineScope.launch {
+            delay(RECONNECT_DEBOUNCE_MS)
             try {
-                val activeTunnels = tunnelManager.getTunnels().filter { 
-                    it.state == org.amnezia.awg.backend.Tunnel.State.UP 
+                val activeTunnels = tunnelManager.getTunnels().filter {
+                    it.state == org.amnezia.awg.backend.Tunnel.State.UP
                 }
 
                 if (activeTunnels.isEmpty()) {
@@ -187,6 +196,7 @@ class Application : android.app.Application() {
     companion object {
         val USER_AGENT = String.format(Locale.ENGLISH, "AmneziaWG/%s (Android %d; %s; %s; %s %s; %s)", BuildConfig.VERSION_NAME, Build.VERSION.SDK_INT, if (Build.SUPPORTED_ABIS.isNotEmpty()) Build.SUPPORTED_ABIS[0] else "unknown ABI", Build.BOARD, Build.MANUFACTURER, Build.MODEL, Build.FINGERPRINT)
         private const val TAG = "AmneziaWG/Application"
+        private const val RECONNECT_DEBOUNCE_MS = 5000L
         private lateinit var weakSelf: WeakReference<Application>
 
         fun get(): Application {
