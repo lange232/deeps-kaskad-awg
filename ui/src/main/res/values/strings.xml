@@ -361,6 +361,8 @@
     <string name="panel_traffic">↓ %1$s · ↑ %2$s</string>
     <string name="panel_handshake_never">no handshake</string>
     <string name="panel_handshake_ago">handshake %1$s ago</string>
+    <string name="panel_status_online">Online</string>
+    <string name="panel_status_offline">Offline</string>
     <!-- configuration statistics -->
     <string name="panel_stats">Statistics</string>
     <string name="panel_stats_totals">Total traffic</string>

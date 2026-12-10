@@ -974,6 +974,20 @@ class PanelActivity : AppCompatActivity() {
                 formatBytes(config.rx),
             )
         item.configHandshake.text = formatHandshake(config.handshake)
+        // Same square marker as the exit rows: green while the peer handshakes, red when it is
+        // offline, and grey for a configuration that cannot connect at all.
+        val age = (System.currentTimeMillis() / 1000 - config.handshake).coerceAtLeast(0)
+        val online = config.enabled && config.handshake > 0 && age <= ONLINE_WINDOW_S
+        val statusColor =
+            when {
+                !config.enabled -> R.color.exit_status_unknown
+                online -> R.color.exit_status_healthy
+                else -> R.color.exit_status_down
+            }
+        item.configStatus.setBackgroundColor(getColor(statusColor))
+        item.configStatus.contentDescription =
+            getString(if (online) R.string.panel_status_online else R.string.panel_status_offline)
+        item.configStatus.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         // A disabled configuration still has its keys and history, but it cannot carry traffic.
         item.root.alpha = if (config.enabled) 1f else 0.45f
         item.root.contentDescription =
@@ -1017,6 +1031,7 @@ class PanelActivity : AppCompatActivity() {
         private const val PENDING_INSTALL = "pending_install_update"
         private const val PENDING_INSTALL_PERMISSION = "pending_install_permission"
         private const val PANEL_SYNC_DELAY_MS = 300L
+        private const val ONLINE_WINDOW_S = 180L
         private const val TUNNEL_NAME_MAX = 15
     }
 }

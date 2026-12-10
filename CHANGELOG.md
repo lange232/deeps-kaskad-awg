@@ -5,6 +5,12 @@ upstream AmneziaWG changelog. `Unreleased` describes work on `develop`; a
 versioned section describes a build published for users. Test APKs are not
 automatically new releases.
 
+## Unreleased (`develop`)
+
+- Configuration rows show an online marker next to the name: green when the
+  peer's last handshake is no older than three minutes, red when it is offline,
+  and grey for a disabled configuration.
+
 ## 0.4.13
 
 - A tunnel bound to a panel configuration now shows a button next to the
