@@ -19,6 +19,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 import androidx.annotation.Nullable;
 
@@ -205,6 +206,13 @@ public final class Peer {
 
     @SuppressWarnings("UnusedReturnValue")
     public static final class Builder {
+        /**
+         * A single value ({@code "25"}) or a range ({@code "22-30"}). Anything else is a typo
+         * like {@code "0L"}; the backend enforces the numeric range, the parser only checks
+         * the shape.
+         */
+        private static final Pattern KEEPALIVE_PATTERN = Pattern.compile("\\d+(-\\d+)?");
+
         // Defaults to an empty set.
         private final Set<InetNetwork> allowedIps = new LinkedHashSet<>();
         // Defaults to not present.
@@ -287,15 +295,19 @@ public final class Peer {
 
         /**
          * Sets the persistent keepalive from a string. Empty or {@code "off"} disables it
-         * (WireGuard compatibility); otherwise the trimmed value is stored as-is.
+         * (WireGuard compatibility); a single value or a range is stored as-is. Anything else
+         * is rejected, so typos never reach the backend as a keepalive interval.
          */
         public Builder setPersistentKeepalive(final String persistentKeepalive)
                 throws BadConfigException {
             final String trimmed = persistentKeepalive.trim();
             if (trimmed.isEmpty() || trimmed.equalsIgnoreCase("off")) {
                 this.persistentKeepalive = Optional.empty();
-            } else {
+            } else if (KEEPALIVE_PATTERN.matcher(trimmed).matches()) {
                 this.persistentKeepalive = Optional.of(trimmed);
+            } else {
+                throw new BadConfigException(Section.PEER, Location.PERSISTENT_KEEPALIVE,
+                        Reason.INVALID_NUMBER, trimmed);
             }
             return this;
         }

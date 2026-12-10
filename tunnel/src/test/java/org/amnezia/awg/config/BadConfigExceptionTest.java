@@ -72,9 +72,9 @@ public class BadConfigExceptionTest {
             Config.parse(CONFIG_MAP.get("invalid-number"));
             fail("Config parsing must fail in this test");
         } catch (final BadConfigException e) {
-            assertEquals(e.getReason(), Reason.INVALID_NUMBER);
-            assertEquals(e.getLocation(), Location.PERSISTENT_KEEPALIVE);
-            assertEquals(e.getSection(), Section.PEER);
+            assertEquals(Reason.INVALID_NUMBER, e.getReason());
+            assertEquals(Location.PERSISTENT_KEEPALIVE, e.getLocation());
+            assertEquals(Section.PEER, e.getSection());
         } catch (final IOException e) {
             e.printStackTrace();
             fail("IOException thrown during test");
@@ -127,14 +127,16 @@ public class BadConfigExceptionTest {
     }
 
     @Test
-    public void throws_correctly_with_SYNTAX_ERROR_reason() {
+    public void throws_correctly_with_INVALID_VALUE_reason_for_empty_endpoint() {
         try {
             Config.parse(CONFIG_MAP.get("syntax-error"));
             fail("Config parsing must fail in this test");
         } catch (final BadConfigException e) {
-            assertEquals(e.getReason(), Reason.SYNTAX_ERROR);
-            assertEquals(e.getLocation(), Location.TOP_LEVEL);
-            assertEquals(e.getSection(), Section.PEER);
+            // An empty `Endpoint = ` matches the `key = value` shape, so it is an invalid
+            // value rather than a syntax error.
+            assertEquals(Reason.INVALID_VALUE, e.getReason());
+            assertEquals(Location.ENDPOINT, e.getLocation());
+            assertEquals(Section.PEER, e.getSection());
         } catch (final IOException e) {
             e.printStackTrace();
             fail("IOException throwing during test");

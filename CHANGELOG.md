@@ -7,6 +7,8 @@ automatically new releases.
 
 ## Unreleased (`develop`)
 
+- A configuration whose keepalive value is not a number or a range is rejected
+  at import with a clear error instead of reaching the backend.
 - Configuration rows show an online marker next to the name: green when the
   peer's last handshake is no older than three minutes, red when it is offline,
   and grey for a disabled configuration.
