@@ -410,8 +410,9 @@ class TrafficChartView(context: Context, attrs: AttributeSet? = null) : View(con
         val span = spanHours.coerceAtLeast(1) * 3600L
         val native = max(1, (span / stepSeconds).toInt())
         val count = minOf(MAX_COLUMNS, native)
-        bucketSeconds = max(stepSeconds.toLong(), ((span + count - 1) / count / stepSeconds) * stepSeconds)
-        if (bucketSeconds <= 0) bucketSeconds = stepSeconds.toLong()
+        // Same ceiling as the panel: ceil(span / count / step) buckets of `step`.
+        bucketSeconds =
+            max(stepSeconds.toLong(), ((span + count * stepSeconds - 1) / (count * stepSeconds)) * stepSeconds)
         val bucketCount = max(1, ((span + bucketSeconds - 1) / bucketSeconds).toInt())
         val now = System.currentTimeMillis() / 1000
         val start = max(now, points.maxOfOrNull { it.ts } ?: now) - span

@@ -11,7 +11,7 @@ automatically new releases.
   upload) with gradient fills, a grid in bytes per second, totals with the peak
   above the plot, and a from/to bar below it. Time runs right-to-left like on
   the panel; gaps break the lines. A tap shows the bucket's time, rates and
-  totals.
+  totals. The fill is stronger than the panel's 12% so it reads on the phone.
 
 ## 0.4.13
 
