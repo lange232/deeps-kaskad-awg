@@ -305,8 +305,12 @@ class PanelRoutingActivity : AppCompatActivity() {
                 }
                 if (sessionStore.session != session) return@launch finish()
                 val applied = refreshLinkedTunnel()
+                // Stay on the screen: the saved order is now the local state, so only the button and
+                // the guarded interactions need to return to normal.
+                pendingLocalRefresh = false
+                routeResultUncertain = false
+                binding.saveButton.setText(R.string.panel_save_routes)
                 toast(getString(if (applied) R.string.panel_routing_applied else R.string.panel_routing_saved))
-                finish()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
